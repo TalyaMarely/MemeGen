@@ -20,10 +20,7 @@ function onShowGallery() {
 function onShowEditor() {
     hidePages()
     document.querySelector('.editor-page').hidden = false
-
-    const meme = getMeme()
-    document.querySelector('.meme-text').value =
-        meme.lines[meme.selectedLineIdx].txt
+    updateEditorControls()
 }
 
 function onShowSavedMemes() {

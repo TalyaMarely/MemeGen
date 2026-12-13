@@ -40,3 +40,79 @@ function onSetLineTxt(txt) {
     setLineTxt(txt)
     renderMeme()
 }
+
+function onSetColor(color) {
+    if (!getSelectedLine()) return
+
+    setColor(color)
+    renderMeme()
+}
+
+function onSetStrokeColor(color) {
+    if (!getSelectedLine()) return
+
+    setStrokeColor(color)
+    renderMeme()
+}
+
+function onChangeFontSize(diff) {
+    if (!getSelectedLine()) return
+
+    changeFontSize(diff)
+    renderMeme()
+}
+
+function onSetFont(font) {
+    if (!getSelectedLine()) return
+
+    setFont(font)
+    renderMeme()
+}
+
+function onSetAlign(align) {
+    if (!getSelectedLine()) return
+
+    setAlign(align)
+    renderMeme()
+}
+
+function onMoveLine(diff) {
+    if (!getSelectedLine()) return
+
+    moveLine(diff)
+    renderMeme()
+}
+
+function onAddLine() {
+    addLine()
+    updateEditorControls()
+    renderMeme()
+}
+
+function onSwitchLine() {
+    switchLine()
+    updateEditorControls()
+    renderMeme()
+}
+
+function onDeleteLine() {
+    deleteLine()
+    updateEditorControls()
+    renderMeme()
+}
+
+function updateEditorControls() {
+    const line = getSelectedLine()
+    const elInput = document.querySelector('.meme-text')
+
+    elInput.value = line ? line.txt : ''
+    elInput.disabled = !line
+
+    if (!line) return
+
+    document.querySelector('.text-controls select').value = line.font
+
+    document.querySelector('[oninput="onSetColor(this.value)"]').value = line.color
+
+    document.querySelector('[oninput="onSetStrokeColor(this.value)"]').value = line.strokeColor
+}
