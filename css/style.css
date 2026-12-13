@@ -70,3 +70,8 @@ body {
     }
 }
 
+#meme-canvas {
+    touch-action: none;
+    cursor: grab;
+}
+

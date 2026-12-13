@@ -115,3 +115,16 @@ function deleteLine() {
     gMeme.lines.splice(gMeme.selectedLineIdx, 1)
     gMeme.selectedLineIdx = 0
 }
+
+function setSelectedLine(lineIdx) {
+    gMeme.selectedLineIdx = lineIdx
+}
+
+function moveSelectedLine(dx, dy) {
+    const line = getSelectedLine()
+
+    if (!line) return
+
+    line.x += dx
+    line.y += dy
+}

@@ -1,11 +1,20 @@
 'use strict'
 
+
 let gElCanvas
 let gCtx
+let gIsDragging = false
+let gStartPos
 
 function initCanvas() {
     gElCanvas = document.querySelector('#meme-canvas')
     gCtx = gElCanvas.getContext('2d')
+
+    gElCanvas.addEventListener('pointerdown', onDown)
+    gElCanvas.addEventListener('pointermove', onMove)
+    gElCanvas.addEventListener('pointerup', onUp)
+    gElCanvas.addEventListener('pointercancel', onUp)
+    gElCanvas.addEventListener('lostpointercapture', onUp)
 }
 
 function renderMeme() {
@@ -13,7 +22,6 @@ function renderMeme() {
     const img = getImgById(meme.selectedImgId)
 
     const elImg = new Image()
-    elImg.src = img.url
 
     elImg.onload = () => {
         gCtx.clearRect(0, 0, gElCanvas.width, gElCanvas.height)
@@ -21,7 +29,11 @@ function renderMeme() {
         gCtx.drawImage(elImg, 0, 0, gElCanvas.width, gElCanvas.height)
 
         meme.lines.forEach(line => drawText(line))
+
+        drawSelectedLine()
     }
+
+    elImg.src = img.url
 }
 
 function drawText(line) {
@@ -115,4 +127,111 @@ function updateEditorControls() {
     document.querySelector('[oninput="onSetColor(this.value)"]').value = line.color
 
     document.querySelector('[oninput="onSetStrokeColor(this.value)"]').value = line.strokeColor
+}
+
+function getLineBounds(line) {
+    gCtx.font = `${line.size}px ${line.font}`
+
+    const width = gCtx.measureText(line.txt).width
+    const height = line.size
+
+    let x = line.x
+
+    if (line.align === 'center') x -= width / 2
+    if (line.align === 'right') x -= width
+
+    return {
+        x,
+        y: line.y - height / 2,
+        width,
+        height
+    }
+}
+
+function drawSelectedLine() {
+    const line = getSelectedLine()
+
+    if (!line) return
+
+    const bounds = getLineBounds(line)
+
+    gCtx.save()
+
+    gCtx.strokeStyle = '#ffffff'
+    gCtx.lineWidth = 2
+    gCtx.setLineDash([5, 5])
+
+    gCtx.strokeRect(
+        bounds.x - 8,
+        bounds.y - 8,
+        bounds.width + 16,
+        bounds.height + 16
+    )
+
+    gCtx.restore()
+}
+
+function getEvPos(ev) {
+    const rect = gElCanvas.getBoundingClientRect()
+
+    return {
+        x: (ev.clientX - rect.left) * (gElCanvas.width / rect.width),
+        y: (ev.clientY - rect.top) * (gElCanvas.height / rect.height)
+    }
+}
+
+function getClickedLineIdx(pos) {
+    const lines = getMeme().lines
+
+    for (let i = lines.length - 1; i >= 0; i--) {
+        const bounds = getLineBounds(lines[i])
+
+        const isInside =
+            pos.x >= bounds.x - 8 &&
+            pos.x <= bounds.x + bounds.width + 8 &&
+            pos.y >= bounds.y - 8 &&
+            pos.y <= bounds.y + bounds.height + 8
+
+        if (isInside) return i
+    }
+
+    return -1
+}
+
+function onDown(ev) {
+    const pos = getEvPos(ev)
+    const lineIdx = getClickedLineIdx(pos)
+
+    if (lineIdx === -1) return
+
+    setSelectedLine(lineIdx)
+
+    gIsDragging = true
+    gStartPos = pos
+
+    gElCanvas.setPointerCapture(ev.pointerId)
+    gElCanvas.style.cursor = 'grabbing'
+
+    updateEditorControls()
+    renderMeme()
+}
+
+function onMove(ev) {
+    if (!gIsDragging) return
+
+    const pos = getEvPos(ev)
+
+    const dx = pos.x - gStartPos.x
+    const dy = pos.y - gStartPos.y
+
+    moveSelectedLine(dx, dy)
+
+    gStartPos = pos
+
+    renderMeme()
+}
+
+function onUp() {
+    gIsDragging = false
+    gElCanvas.style.cursor = 'grab'
 }
