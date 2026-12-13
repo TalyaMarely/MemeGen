@@ -36,16 +36,16 @@ function renderMeme() {
     elImg.src = img.url
 }
 
-function drawText(line) {
-    gCtx.font = `${line.size}px ${line.font}`
-    gCtx.textAlign = line.align
-    gCtx.textBaseline = 'middle'
-    gCtx.fillStyle = line.color
-    gCtx.strokeStyle = line.strokeColor
-    gCtx.lineWidth = 2
+function drawText(line, ctx = gCtx) {
+    ctx.font = `${line.size}px ${line.font}`
+    ctx.textAlign = line.align
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = line.color
+    ctx.strokeStyle = line.strokeColor
+    ctx.lineWidth = 2
 
-    gCtx.strokeText(line.txt, line.x, line.y)
-    gCtx.fillText(line.txt, line.x, line.y)
+    ctx.strokeText(line.txt, line.x, line.y)
+    ctx.fillText(line.txt, line.x, line.y)
 }
 
 function onSetLineTxt(txt) {
@@ -234,4 +234,54 @@ function onMove(ev) {
 function onUp() {
     gIsDragging = false
     gElCanvas.style.cursor = 'grab'
+}
+
+function getMemeDataUrl() {
+    const elCanvas = document.createElement('canvas')
+
+    elCanvas.width = gElCanvas.width
+    elCanvas.height = gElCanvas.height
+
+    const ctx = elCanvas.getContext('2d')
+    const meme = getMeme()
+    const img = getImgById(meme.selectedImgId)
+
+    const elImg = new Image()
+
+    return new Promise(resolve => {
+        elImg.onload = () => {
+            ctx.drawImage(elImg, 0, 0, elCanvas.width, elCanvas.height)
+
+            meme.lines.forEach(line => drawText(line, ctx))
+
+            resolve(elCanvas.toDataURL('image/jpeg', 1))
+        }
+
+        elImg.src = img.url
+    })
+}
+
+async function onDownloadMeme(elLink, ev) {
+    ev.preventDefault()
+
+    const dataUrl = await getMemeDataUrl()
+
+    const elDownload = document.createElement('a')
+
+    elDownload.href = dataUrl
+    elDownload.download = 'my-meme.jpg'
+    elDownload.click()
+}
+
+async function onSaveMeme() {
+    try {
+        const dataUrl = await getMemeDataUrl()
+
+        saveMeme(dataUrl)
+
+        alert('Meme saved successfully!')
+    } catch (err) {
+        alert('Could not save meme')
+        console.log('save error:', err)
+    }
 }

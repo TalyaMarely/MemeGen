@@ -25,10 +25,14 @@ function onShowEditor() {
 
 function onShowSavedMemes() {
     hidePages()
+
     document.querySelector('.saved-memes-page').hidden = false
+
+    renderSavedMemes()
 }
 
 function onShowAbout() {
     hidePages()
     document.querySelector('.about-page').hidden = false
 }
+

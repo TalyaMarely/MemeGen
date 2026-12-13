@@ -29,9 +29,7 @@
         <section class="gallery-page">
 
             <div class="gallery-filter">
-                <input type="search" 
-                       placeholder="Enter search keyword"
-                       oninput="onSearch(this.value)">
+                <input type="search" placeholder="Enter search keyword" oninput="onSearch(this.value)">
 
                 <div class="keywords-container"></div>
             </div>
@@ -48,10 +46,7 @@
 
             <div class="editor-controls">
 
-                <input class="meme-text"
-                       type="text"
-                       placeholder="Enter your text"
-                       oninput="onSetLineTxt(this.value)">
+                <input class="meme-text" type="text" placeholder="Enter your text" oninput="onSetLineTxt(this.value)">
 
                 <div class="line-controls">
                     <button onclick="onSwitchLine()">⇅</button>
@@ -80,16 +75,12 @@
 
                     <label>
                         Stroke
-                        <input type="color"
-                               value="#000000"
-                               oninput="onSetStrokeColor(this.value)">
+                        <input type="color" value="#000000" oninput="onSetStrokeColor(this.value)">
                     </label>
 
                     <label>
                         Fill
-                        <input type="color"
-                               value="#ffffff"
-                               oninput="onSetColor(this.value)">
+                        <input type="color" value="#ffffff" oninput="onSetColor(this.value)">
                     </label>
 
                 </div>
@@ -99,10 +90,7 @@
                 <div class="action-controls">
                     <button onclick="onSaveMeme()">Save</button>
 
-                    <a class="download-btn"
-                       href="#"
-                       download="my-meme.jpg"
-                       onclick="onDownloadMeme(this)">
+                    <a class="download-btn" href="#" download="my-meme.jpg" onclick="onDownloadMeme(this, event)">
                         Download
                     </a>
 
@@ -130,6 +118,7 @@
         <p>All rights reserved</p>
     </footer>
 
+    <script src="code/services/storage.service.js"></script>
     <script src="code/services/meme.service.js"></script>
     <script src="code/gallery.controller.js"></script>
     <script src="code/meme.controller.js"></script>

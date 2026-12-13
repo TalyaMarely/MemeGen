@@ -75,3 +75,35 @@ body {
     cursor: grab;
 }
 
+.saved-memes-page {
+    padding: 1rem;
+}
+
+.saved-memes-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.saved-meme {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.saved-meme img {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.saved-meme button {
+    padding: 0.5em 1em;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .saved-memes-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

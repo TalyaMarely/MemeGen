@@ -128,3 +128,41 @@ function moveSelectedLine(dx, dy) {
     line.x += dx
     line.y += dy
 }
+
+const STORAGE_KEY = 'savedMemesDB'
+
+let gSavedMemes = loadFromStorage(STORAGE_KEY) || []
+
+function saveMeme(dataUrl) {
+    const savedMeme = {
+        id: crypto.randomUUID(),
+        meme: structuredClone(gMeme),
+        dataUrl: dataUrl
+    }
+
+    gSavedMemes.push(savedMeme)
+
+    saveToStorage(STORAGE_KEY, gSavedMemes)
+}
+
+function getSavedMemes() {
+    return gSavedMemes
+}
+
+function loadMeme(memeId) {
+    const savedMeme = gSavedMemes.find(meme => meme.id === memeId)
+
+    if (!savedMeme) return
+
+    gMeme = structuredClone(savedMeme.meme)
+}
+
+function deleteSavedMeme(memeId) {
+    const idx = gSavedMemes.findIndex(meme => meme.id === memeId)
+
+    if (idx === -1) return
+
+    gSavedMemes.splice(idx, 1)
+
+    saveToStorage(STORAGE_KEY, gSavedMemes)
+}
