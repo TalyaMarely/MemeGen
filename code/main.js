@@ -13,6 +13,7 @@ function hidePages() {
     document.querySelector('.editor-page').hidden = true
     document.querySelector('.saved-memes-page').hidden = true
     document.querySelector('.about-page').hidden = true
+    document.querySelector('.main-nav').classList.remove('open')
 }
 
 function onShowGallery() {

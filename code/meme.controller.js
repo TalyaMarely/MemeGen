@@ -5,6 +5,7 @@ let gElCanvas
 let gCtx
 let gIsDragging = false
 let gStartPos
+let gRenderId = 0
 
 function initCanvas() {
     gElCanvas = document.querySelector('#meme-canvas')
@@ -18,12 +19,14 @@ function initCanvas() {
 }
 
 function renderMeme() {
+    const renderId = ++gRenderId
     const meme = getMeme()
     const img = getImgById(meme.selectedImgId)
-
     const elImg = new Image()
 
     elImg.onload = () => {
+        if (renderId !== gRenderId) return
+
         gCtx.clearRect(0, 0, gElCanvas.width, gElCanvas.height)
 
         gCtx.drawImage(elImg, 0, 0, gElCanvas.width, gElCanvas.height)
@@ -31,6 +34,10 @@ function renderMeme() {
         meme.lines.forEach(line => drawText(line))
 
         drawSelectedLine()
+    }
+
+    elImg.onerror = () => {
+        console.log('image failed to load:', img.url)
     }
 
     elImg.src = img.url
@@ -278,13 +285,17 @@ function getMemeDataUrl() {
 async function onDownloadMeme(elLink, ev) {
     ev.preventDefault()
 
-    const dataUrl = await getMemeDataUrl()
+    try {
+        const dataUrl = await getMemeDataUrl()
+        const elDownload = document.createElement('a')
 
-    const elDownload = document.createElement('a')
-
-    elDownload.href = dataUrl
-    elDownload.download = 'my-meme.jpg'
-    elDownload.click()
+        elDownload.href = dataUrl
+        elDownload.download = 'my-meme.jpg'
+        elDownload.click()
+    } catch (err) {
+        console.log('download error:', err)
+        alert('Could not download meme')
+    }
 }
 
 async function onSaveMeme() {
