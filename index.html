@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body onload="onInit()">
+
+    <header class="main-header">
+        <div class="header-container">
+            <a class="logo" href="#">memegen</a>
+
+            <nav class="main-nav">
+                <button onclick="onShowGallery()">Gallery</button>
+                <button onclick="onShowSavedMemes()">Memes</button>
+                <button onclick="onShowAbout()">About</button>
+            </nav>
+
+            <button class="menu-btn" onclick="onToggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="gallery-page">
+
+            <div class="gallery-filter">
+                <input type="search" 
+                       placeholder="Enter search keyword"
+                       oninput="onSearch(this.value)">
+
+                <div class="keywords-container"></div>
+            </div>
+
+            <div class="gallery-container"></div>
+
+        </section>
+
+        <section class="editor-page" hidden>
+
+            <div class="canvas-container">
+                <canvas id="meme-canvas" width="500" height="500"></canvas>
+            </div>
+
+            <div class="editor-controls">
+
+                <input class="meme-text"
+                       type="text"
+                       placeholder="Enter your text"
+                       oninput="onSetLineTxt(this.value)">
+
+                <div class="line-controls">
+                    <button onclick="onSwitchLine()">⇅</button>
+                    <button onclick="onAddLine()">+</button>
+                    <button onclick="onDeleteLine()">Delete</button>
+                </div>
+
+                <div class="text-controls">
+
+                    <button onclick="onChangeFontSize(5)">A+</button>
+                    <button onclick="onChangeFontSize(-5)">A-</button>
+
+                    <button onclick="onSetAlign('left')">Left</button>
+                    <button onclick="onSetAlign('center')">Center</button>
+                    <button onclick="onSetAlign('right')">Right</button>
+
+                    <button onclick="onMoveLine(-5)">↑</button>
+                    <button onclick="onMoveLine(5)">↓</button>
+
+                    <select onchange="onSetFont(this.value)">
+                        <option value="Impact">Impact</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Georgia">Georgia</option>
+                    </select>
+
+                    <label>
+                        Stroke
+                        <input type="color"
+                               value="#000000"
+                               oninput="onSetStrokeColor(this.value)">
+                    </label>
+
+                    <label>
+                        Fill
+                        <input type="color"
+                               value="#ffffff"
+                               oninput="onSetColor(this.value)">
+                    </label>
+
+                </div>
+
+                <div class="stickers-container"></div>
+
+                <div class="action-controls">
+                    <button onclick="onSaveMeme()">Save</button>
+
+                    <a class="download-btn"
+                       href="#"
+                       download="my-meme.jpg"
+                       onclick="onDownloadMeme(this)">
+                        Download
+                    </a>
+
+                    <button onclick="onShareMeme()">Share</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="saved-memes-page" hidden>
+            <h2>Saved Memes</h2>
+            <div class="saved-memes-container"></div>
+        </section>
+
+        <section class="about-page" hidden>
+            <h2>About Me</h2>
+            <div class="about-container"></div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="logo">memegen</div>
+        <p>All rights reserved</p>
+    </footer>
+
+    <script src="code/services/meme.service.js"></script>
+    <script src="code/gallery.controller.js"></script>
+    <script src="code/meme.controller.js"></script>
+    <script src="code/main.js"></script>
+
+</body>
+
+</html>
