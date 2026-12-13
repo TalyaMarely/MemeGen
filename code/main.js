@@ -4,3 +4,34 @@ function onInit() {
     initCanvas()
     renderGallery()
 }
+
+function hidePages() {
+    document.querySelector('.gallery-page').hidden = true
+    document.querySelector('.editor-page').hidden = true
+    document.querySelector('.saved-memes-page').hidden = true
+    document.querySelector('.about-page').hidden = true
+}
+
+function onShowGallery() {
+    hidePages()
+    document.querySelector('.gallery-page').hidden = false
+}
+
+function onShowEditor() {
+    hidePages()
+    document.querySelector('.editor-page').hidden = false
+
+    const meme = getMeme()
+    document.querySelector('.meme-text').value =
+        meme.lines[meme.selectedLineIdx].txt
+}
+
+function onShowSavedMemes() {
+    hidePages()
+    document.querySelector('.saved-memes-page').hidden = false
+}
+
+function onShowAbout() {
+    hidePages()
+    document.querySelector('.about-page').hidden = false
+}

@@ -13,5 +13,7 @@ function renderGallery() {
 }
 
 function onImgSelect(imgId) {
-    console.log('selected image:', imgId)
+    setImg(imgId)
+    onShowEditor()
+    renderMeme()
 }

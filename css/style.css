@@ -30,3 +30,43 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+.editor-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.canvas-container {
+    width: 100%;
+    max-width: 31.25rem;
+    margin-inline: auto;
+}
+
+#meme-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.editor-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.meme-text {
+    width: 100%;
+    padding: 1em;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .editor-page {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+}
+
