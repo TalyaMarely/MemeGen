@@ -36,3 +36,6 @@ function onShowAbout() {
     document.querySelector('.about-page').hidden = false
 }
 
+function onToggleMenu() {
+    document.querySelector('.main-nav').classList.toggle('open')
+}
