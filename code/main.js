@@ -3,6 +3,9 @@
 function onInit() {
     initCanvas()
     renderGallery()
+    renderKeywords()
+    renderSearchOptions()
+    renderStickers()
 }
 
 function hidePages() {

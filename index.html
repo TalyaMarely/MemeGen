@@ -12,7 +12,9 @@
 
     <header class="main-header">
         <div class="header-container">
-            <a class="logo" href="#">memegen</a>
+            <a class="logo" href="#" onclick="onShowGallery()">
+                <img src="LOGO/LOGO.png" alt="memegen">
+            </a>
 
             <nav class="main-nav">
                 <button onclick="onShowGallery()">Gallery</button>
@@ -29,9 +31,24 @@
         <section class="gallery-page">
 
             <div class="gallery-filter">
-                <input type="search" placeholder="Enter search keyword" oninput="onSearch(this.value)">
+
+                <div class="search-container">
+
+                    <input type="search" placeholder="Enter search keyword" list="search-keywords"
+                        oninput="onSearch(this.value)">
+
+                    <img src="icons/search-icon.png" alt="Search">
+
+                    <datalist id="search-keywords"></datalist>
+
+                </div>
 
                 <div class="keywords-container"></div>
+
+                <button class="random-btn" onclick="onRandomMeme()">
+                    I'm Flexible
+                </button>
+                
             </div>
 
             <div class="gallery-container"></div>

@@ -44,7 +44,10 @@ function drawText(line, ctx = gCtx) {
     ctx.strokeStyle = line.strokeColor
     ctx.lineWidth = 2
 
-    ctx.strokeText(line.txt, line.x, line.y)
+    if (!line.isSticker) {
+        ctx.strokeText(line.txt, line.x, line.y)
+    }
+
     ctx.fillText(line.txt, line.x, line.y)
 }
 
@@ -243,19 +246,30 @@ function getMemeDataUrl() {
     elCanvas.height = gElCanvas.height
 
     const ctx = elCanvas.getContext('2d')
-    const meme = getMeme()
+    const meme = structuredClone(getMeme())
     const img = getImgById(meme.selectedImgId)
-
     const elImg = new Image()
 
-    return new Promise(resolve => {
+    return new Promise((resolve, reject) => {
         elImg.onload = () => {
-            ctx.drawImage(elImg, 0, 0, elCanvas.width, elCanvas.height)
+            try {
+                ctx.drawImage(
+                    elImg,
+                    0,
+                    0,
+                    elCanvas.width,
+                    elCanvas.height
+                )
 
-            meme.lines.forEach(line => drawText(line, ctx))
+                meme.lines.forEach(line => drawText(line, ctx))
 
-            resolve(elCanvas.toDataURL('image/jpeg', 1))
+                resolve(elCanvas.toDataURL('image/jpeg', 1))
+            } catch (err) {
+                reject(err)
+            }
         }
+
+        elImg.onerror = () => reject(new Error('Image failed to load'))
 
         elImg.src = img.url
     })
@@ -283,5 +297,74 @@ async function onSaveMeme() {
     } catch (err) {
         alert('Could not save meme')
         console.log('save error:', err)
+    }
+}
+
+let gStickerPage = 0
+
+function renderStickers() {
+    const stickers = getStickers()
+    const startIdx = gStickerPage * 6
+
+    const visibleStickers = stickers.slice(startIdx, startIdx + 6)
+
+    const strHTMLs = visibleStickers.map(sticker => `
+        <button onclick="onAddSticker('${sticker}')">
+            ${sticker}
+        </button>
+    `)
+
+    document.querySelector('.stickers-container').innerHTML = `
+        <button onclick="onChangeStickerPage(-1)">❮</button>
+        ${strHTMLs.join('')}
+        <button onclick="onChangeStickerPage(1)">❯</button>
+    `
+}
+
+function onChangeStickerPage(diff) {
+    const pageCount = Math.ceil(getStickers().length / 6)
+
+    gStickerPage = (gStickerPage + diff + pageCount) % pageCount
+
+    renderStickers()
+}
+
+function onAddSticker(sticker) {
+    addSticker(sticker)
+    updateEditorControls()
+    renderMeme()
+}
+
+async function onShareMeme() {
+    try {
+        const dataUrl = await getMemeDataUrl()
+        const res = await fetch(dataUrl)
+        const blob = await res.blob()
+
+        const file = new File(
+            [blob],
+            'my-meme.jpg',
+            { type: 'image/jpeg' }
+        )
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+                title: 'My Meme',
+                files: [file]
+            })
+        } else {
+            const elLink = document.createElement('a')
+
+            elLink.href = dataUrl
+            elLink.download = 'my-meme.jpg'
+            elLink.click()
+
+            alert('Sharing is unavailable. Your meme was downloaded instead.')
+        }
+    } catch (err) {
+        if (err.name === 'AbortError') return
+
+        console.log('share error:', err)
+        alert('Could not share meme')
     }
 }
