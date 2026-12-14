@@ -1,11 +1,11 @@
 'use strict'
 
-
 let gElCanvas
 let gCtx
 let gIsDragging = false
 let gStartPos
 let gRenderId = 0
+let gStickerPage = 0
 
 function initCanvas() {
     gElCanvas = document.querySelector('#meme-canvas')
@@ -142,7 +142,7 @@ function updateEditorControls() {
 function getLineBounds(line) {
     gCtx.font = `${line.size}px ${line.font}`
 
-    const width = gCtx.measureText(line.txt).width
+    const width = Math.max(gCtx.measureText(line.txt).width, 20)
     const height = line.size
 
     let x = line.x
@@ -311,13 +311,19 @@ async function onSaveMeme() {
     }
 }
 
-let gStickerPage = 0
+function getStickersPerPage() {
+    return window.matchMedia('(max-width: 900px)').matches ? 4 : 3
+}
 
 function renderStickers() {
     const stickers = getStickers()
-    const startIdx = gStickerPage * 6
+    const stickersPerPage = getStickersPerPage()
+    const startIdx = gStickerPage * stickersPerPage
 
-    const visibleStickers = stickers.slice(startIdx, startIdx + 6)
+    const visibleStickers = stickers.slice(
+        startIdx,
+        startIdx + stickersPerPage
+    )
 
     const strHTMLs = visibleStickers.map(sticker => `
         <button onclick="onAddSticker('${sticker}')">
@@ -326,14 +332,16 @@ function renderStickers() {
     `)
 
     document.querySelector('.stickers-container').innerHTML = `
-        <button onclick="onChangeStickerPage(-1)">❮</button>
+        <button onclick="onChangeStickerPage(-1)" aria-label="Previous stickers">❮</button>
         ${strHTMLs.join('')}
-        <button onclick="onChangeStickerPage(1)">❯</button>
+        <button onclick="onChangeStickerPage(1)" aria-label="Next stickers">❯</button>
     `
 }
 
 function onChangeStickerPage(diff) {
-    const pageCount = Math.ceil(getStickers().length / 6)
+    const pageCount = Math.ceil(
+        getStickers().length / getStickersPerPage()
+    )
 
     gStickerPage = (gStickerPage + diff + pageCount) % pageCount
 

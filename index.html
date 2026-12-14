@@ -11,19 +11,25 @@
 <body onload="onInit()">
 
     <header class="main-header">
+
         <div class="header-container">
+
             <a class="logo" href="#" onclick="onShowGallery()">
                 <img src="LOGO/LOGO.png" alt="memegen">
             </a>
 
             <nav class="main-nav">
-                <button onclick="onShowGallery()">Gallery</button>
-                <button onclick="onShowSavedMemes()">Memes</button>
-                <button onclick="onShowAbout()">About</button>
+                <button class="gallery-nav active" onclick="onShowGallery()">Gallery</button>
+                <button class="memes-nav" onclick="onShowSavedMemes()">Memes</button>
             </nav>
 
-            <button class="menu-btn" onclick="onToggleMenu()">☰</button>
+            <button class="menu-btn" onclick="onToggleMenu()" aria-label="Toggle menu">
+                <span class="menu-open">☰</span>
+                <span class="menu-close">×</span>
+            </button>
+
         </div>
+
     </header>
 
     <main class="main-content">
@@ -34,7 +40,10 @@
 
                 <div class="search-container">
 
-                    <input type="search" placeholder="Enter search keyword" list="search-keywords"
+                    <input type="search"
+                        placeholder="Enter search keyword"
+                        aria-label="Search memes"
+                        list="search-keywords"
                         oninput="onSearch(this.value)">
 
                     <img src="icons/search-icon.png" alt="Search">
@@ -48,7 +57,7 @@
                 <button class="random-btn" onclick="onRandomMeme()">
                     I'm Flexible
                 </button>
-                
+
             </div>
 
             <div class="gallery-container"></div>
@@ -63,55 +72,113 @@
 
             <div class="editor-controls">
 
-                <input class="meme-text" type="text" placeholder="Enter your text" oninput="onSetLineTxt(this.value)">
+                <input class="meme-text"
+                    type="text"
+                    placeholder="Enter your text"
+                    aria-label="Meme text"
+                    oninput="onSetLineTxt(this.value)">
 
                 <div class="line-controls">
-                    <button onclick="onSwitchLine()">⇅</button>
-                    <button onclick="onAddLine()">+</button>
-                    <button onclick="onDeleteLine()">Delete</button>
+
+                    <button onclick="onSwitchLine()" title="Switch line">
+                        <img src="icons/up-and-down-opposite-double-arrows-side-by-side.png"
+                            alt="Switch line">
+                    </button>
+
+                    <button onclick="onAddLine()" title="Add line">
+                        <img src="icons/add.png" alt="Add line">
+                    </button>
+
+                    <button onclick="onDeleteLine()" title="Delete line">
+                        <img src="icons/trash.png" alt="Delete line">
+                    </button>
+
                 </div>
 
                 <div class="text-controls">
 
-                    <button onclick="onChangeFontSize(5)">A+</button>
-                    <button onclick="onChangeFontSize(-5)">A-</button>
+                    <div class="font-controls">
 
-                    <button onclick="onSetAlign('left')">Left</button>
-                    <button onclick="onSetAlign('center')">Center</button>
-                    <button onclick="onSetAlign('right')">Right</button>
+                        <button onclick="onChangeFontSize(5)" title="Increase font">
+                            <img src="icons/increase-font.png" alt="Increase font">
+                        </button>
 
-                    <button onclick="onMoveLine(-5)">↑</button>
-                    <button onclick="onMoveLine(5)">↓</button>
+                        <button onclick="onChangeFontSize(-5)" title="Decrease font">
+                            <img src="icons/decrease-font.png" alt="Decrease font">
+                        </button>
 
-                    <select onchange="onSetFont(this.value)">
-                        <option value="Impact">Impact</option>
-                        <option value="Arial">Arial</option>
-                        <option value="Verdana">Verdana</option>
-                        <option value="Georgia">Georgia</option>
-                    </select>
+                        <button onclick="onSetAlign('left')" title="Align left">
+                            <img src="icons/align-to-left.png" alt="Align left">
+                        </button>
 
-                    <label>
-                        Stroke
-                        <input type="color" value="#000000" oninput="onSetStrokeColor(this.value)">
-                    </label>
+                        <button onclick="onSetAlign('center')" title="Align center">
+                            <img src="icons/center-text-alignment.png" alt="Align center">
+                        </button>
 
-                    <label>
-                        Fill
-                        <input type="color" value="#ffffff" oninput="onSetColor(this.value)">
-                    </label>
+                        <button onclick="onSetAlign('right')" title="Align right">
+                            <img src="icons/align-to-right.png" alt="Align right">
+                        </button>
+
+                    </div>
+
+                    <div class="color-controls">
+
+                        <select onchange="onSetFont(this.value)" aria-label="Font family">
+                            <option value="Impact">Impact</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Verdana">Verdana</option>
+                            <option value="Georgia">Georgia</option>
+                        </select>
+
+                        <label title="Stroke color">
+
+                            <img src="icons/text stroke.png" alt="Stroke color">
+
+                            <input type="color"
+                                aria-label="Stroke color"
+                                value="#000000"
+                                oninput="onSetStrokeColor(this.value)">
+
+                        </label>
+
+                        <label title="Fill color">
+
+                            <img src="icons/paint-board-and-brush.png" alt="Fill color">
+
+                            <input type="color"
+                                aria-label="Fill color"
+                                value="#ffffff"
+                                oninput="onSetColor(this.value)">
+
+                        </label>
+
+                    </div>
+
+                    <div class="position-controls">
+
+                        <button onclick="onMoveLine(-5)" title="Move up">↑</button>
+
+                        <button onclick="onMoveLine(5)" title="Move down">↓</button>
+
+                    </div>
 
                 </div>
 
                 <div class="stickers-container"></div>
 
                 <div class="action-controls">
+
                     <button onclick="onSaveMeme()">Save</button>
 
-                    <a class="download-btn" href="#" download="my-meme.jpg" onclick="onDownloadMeme(this, event)">
+                    <a class="download-btn"
+                        href="#"
+                        download="my-meme.jpg"
+                        onclick="onDownloadMeme(this, event)">
                         Download
                     </a>
 
                     <button onclick="onShareMeme()">Share</button>
+
                 </div>
 
             </div>
@@ -119,20 +186,39 @@
         </section>
 
         <section class="saved-memes-page" hidden>
-            <h2>Saved Memes</h2>
-            <div class="saved-memes-container"></div>
-        </section>
 
-        <section class="about-page" hidden>
-            <h2>About Me</h2>
-            <div class="about-container"></div>
+            <h2>Saved Memes</h2>
+
+            <div class="saved-memes-container"></div>
+
         </section>
 
     </main>
 
     <footer class="main-footer">
-        <div class="logo">memegen</div>
-        <p>All rights reserved</p>
+
+        <div class="logo">
+            <img src="LOGO/LOGO.png" alt="memegen">
+        </div>
+
+        <p>all rights reserved 2026</p>
+
+        <div class="social-links">
+
+            <a href="#" aria-label="LinkedIn">
+                <img src="icons/linkedin-logo.png" alt="LinkedIn">
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <img src="icons/facebook-logo.png" alt="Facebook">
+            </a>
+
+            <a href="#" aria-label="GitHub">
+                <img src="icons/github-logo.png" alt="GitHub">
+            </a>
+
+        </div>
+
     </footer>
 
     <script src="code/services/storage.service.js"></script>
