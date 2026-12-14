@@ -1,11 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;500;600;700&display=swap');
+
 :root {
     --primary-color: #ff7f00;
     --primary-hover: #e66f00;
     --background-color: #e3e3e3;
-    --text-color: #292929;
+    --text-color: #040a2c;
+    --placeholder-color: #7a7a7a;
     --white: #ffffff;
     --light-gray: #eeeeee;
     --hover-color: #ffd5ad;
+    --main-font: 'Montserrat', sans-serif;
+    --content-width: 91.68%;
+    --max-width: 68.9375rem;
+    --gallery-gap: 1.3125rem;
 }
 
 * {
@@ -15,11 +22,11 @@
 body {
     display: flex;
     flex-direction: column;
-    margin: 0;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
+    margin: 0;
     background-color: var(--background-color);
     color: var(--text-color);
+    font-family: var(--main-font);
 }
 
 [hidden] {
@@ -33,13 +40,20 @@ select {
 }
 
 button {
-    cursor: pointer;
     border: none;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
 }
 
 a {
     color: inherit;
     text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 .main-content {
@@ -49,99 +63,117 @@ a {
 .main-header {
     position: relative;
     background-color: var(--primary-color);
-    color: var(--white);
 }
 
 .header-container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    width: 90%;
-    max-width: 75rem;
-    min-height: 4.5rem;
+    justify-content: space-between;
+    width: var(--content-width);
+    max-width: var(--max-width);
+    min-height: 4.3125rem;
     margin-inline: auto;
 }
 
-.logo {
-    font-size: 1.8rem;
-    font-weight: bold;
-    letter-spacing: 0.05em;
-}
-
 .logo img {
-    display: block;
-    width: 8rem;
+    width: 8.3125rem;
     height: auto;
 }
 
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
 .main-nav button {
-    background-color: transparent;
-    color: var(--white);
+    position: relative;
     padding: 0.5em;
-    font-size: 1.1rem;
+    font-size: 1.1875rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+    color: var(--white);
 }
 
-.main-nav button:hover {
+.main-nav button:hover,
+.main-nav button.active {
     color: var(--text-color);
+}
+
+.main-nav button.active::after {
+    position: absolute;
+    bottom: -0.8125rem;
+    left: 0;
+    width: 100%;
+    height: 0.25rem;
+    background-color: var(--text-color);
+    content: '';
 }
 
 .menu-btn {
     display: none;
-    background-color: transparent;
     color: var(--white);
-    font-size: 1.5rem;
+    font-size: 1.75rem;
 }
 
 .gallery-filter {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 2rem;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 6.25rem;
+    padding: 1.5rem max(4.16%, calc((100% - var(--max-width)) / 2));
     background-color: var(--white);
-    padding: 1.5rem 5%;
 }
 
 .search-container {
     position: relative;
+    flex-shrink: 0;
     width: 100%;
-    max-width: 20rem;
+    max-width: 16.4375rem;
 }
 
-.gallery-filter input {
+.search-container input {
     width: 100%;
-    padding: 0.5em 3em 0.5em 0;
+    padding: 0.3em 1.75em 0.3em 0;
     border: none;
-    border-bottom: 2px solid var(--text-color);
+    border-bottom: 0.125rem solid var(--text-color);
+    outline: none;
     background-color: transparent;
+    color: var(--text-color);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.search-container input::placeholder {
+    color: var(--placeholder-color);
 }
 
 .search-container img {
     position: absolute;
-    right: 0.25rem;
     top: 50%;
+    right: 0.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
     transform: translateY(-50%);
-    width: 1.2rem;
-    height: auto;
     pointer-events: none;
 }
 
 .keywords-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
+    gap: 1rem;
 }
 
 .keyword-btn {
-    padding: 0.2em;
-    background-color: transparent;
+    padding: 0.1em;
+    font-family: var(--main-font);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
     color: var(--text-color);
     transition: color 0.2s;
 }
@@ -151,58 +183,61 @@ a {
 }
 
 .more-btn {
-    background-color: transparent;
+    font-size: 1rem;
+    font-weight: 400;
     text-decoration: underline;
-    font-size: 0.8rem;
-    color: var(--text-color);
+}
+
+.random-btn {
+    padding: 0.8em 1.2em;
+    border-radius: 0.5rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.random-btn:hover {
+    background-color: var(--primary-hover);
 }
 
 .gallery-container,
 .saved-memes-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    width: 90%;
-    max-width: 62.5rem;
-    margin-inline: auto;
-    padding-block: 2rem;
+    gap: var(--gallery-gap);
+    width: var(--content-width);
+    max-width: var(--max-width);
+    margin: 1.75rem auto;
 }
 
 .gallery-container img,
-.saved-meme img {
-    display: block;
+.saved-memes-container img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1.27;
     object-fit: cover;
     cursor: pointer;
-    border-radius: 0.4rem;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: opacity 0.2s;
 }
 
 .gallery-container img:hover,
-.saved-meme img:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0.4rem 1rem #0003;
+.saved-memes-container img:hover {
+    opacity: 0.8;
 }
 
 .editor-page {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
+    justify-items: center;
     gap: 2rem;
-    width: 90%;
-    max-width: 70rem;
-    margin-inline: auto;
-    padding-block: 2rem;
+    width: var(--content-width);
+    max-width: var(--max-width);
+    margin: 2rem auto;
 }
 
 .canvas-container {
     width: 100%;
     max-width: 31.25rem;
-    margin-inline: auto;
-    overflow: hidden;
-    border-radius: 0.75rem;
-    box-shadow: 0 0.25rem 1rem #0002;
 }
 
 #meme-canvas {
@@ -219,21 +254,19 @@ a {
     gap: 1.25rem;
     width: 100%;
     max-width: 31.25rem;
-    margin-inline: auto;
     padding: 1.5rem;
-    background-color: var(--light-gray);
     border-radius: 1rem;
-    box-shadow: 0 0.25rem 1rem #0001;
+    background-color: var(--light-gray);
 }
 
 .meme-text {
     width: 100%;
-    padding: 1em;
-    font-size: 1.2rem;
-    text-align: center;
+    padding: 0.8em;
     border: none;
-    border-radius: 0.75rem;
+    border-radius: 0.5rem;
     background-color: var(--white);
+    text-align: center;
+    font-size: 1.125rem;
 }
 
 .line-controls,
@@ -242,23 +275,21 @@ a {
 .stickers-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 0.75rem;
 }
 
 .line-controls button,
 .text-controls button,
-.stickers-container button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.stickers-container button,
+.text-controls select {
     min-width: 2.75rem;
     min-height: 2.75rem;
-    padding: 0.6em;
+    padding: 0.5em;
+    border: none;
     border-radius: 0.5rem;
     background-color: var(--white);
-    transition: background-color 0.2s;
 }
 
 .line-controls button:hover,
@@ -267,46 +298,33 @@ a {
     background-color: var(--hover-color);
 }
 
-.text-controls select {
-    width: 100%;
-    padding: 0.75em;
-    border: none;
-    border-radius: 0.5rem;
-    background-color: var(--white);
-    cursor: pointer;
-}
-
 .text-controls label {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.text-controls input[type="color"] {
+.text-controls input[type='color'] {
     width: 2.75rem;
     height: 2.75rem;
     padding: 0.25rem;
     border: none;
     border-radius: 0.5rem;
-    cursor: pointer;
     background-color: var(--white);
+    cursor: pointer;
+}
+
+.stickers-container button {
+    font-size: 1.5rem;
 }
 
 .action-controls button,
 .download-btn,
 .saved-meme button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
-    min-height: 2.75rem;
-    padding: 0.8em 1em;
-    text-align: center;
+    padding: 0.75em 1.25em;
+    border-radius: 0.5rem;
     background-color: var(--primary-color);
     color: var(--white);
-    border-radius: 0.5rem;
-    font-weight: bold;
-    transition: background-color 0.2s;
 }
 
 .action-controls button:hover,
@@ -317,7 +335,11 @@ a {
 
 .saved-memes-page,
 .about-page {
-    padding: 2rem 5%;
+    padding: 2rem 4.16%;
+}
+
+.saved-memes-page h2,
+.about-page h2 {
     text-align: center;
 }
 
@@ -327,25 +349,55 @@ a {
     gap: 0.75rem;
 }
 
-.about-container {
-    width: 90%;
-    max-width: 62.5rem;
-    margin-inline: auto;
-}
-
 .main-footer {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 20vh;
-    padding: 2rem;
+    gap: 0.75rem;
+    min-height: 13.125rem;
+    padding: 2rem 1rem;
     background-color: var(--primary-color);
     color: var(--white);
+    text-align: center;
+}
+
+.main-footer .logo img {
+    width: 8.3125rem;
 }
 
 .main-footer p {
-    font-size: 0.9rem;
+    margin: 0;
+    font-size: 1.1875rem;
+    font-weight: 100;
+    line-height: 1.875rem;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.625rem;
+    height: 2.5625rem;
+    border-radius: 0.625rem;
+    transition: background-color 0.2s;
+}
+
+.social-links img {
+    width: 1.5625rem;
+    height: 1.5625rem;
+    object-fit: contain;
+}
+
+.social-links a:hover {
+    background-color: var(--hover-color);
 }
 
 @media (max-width: 600px) {
@@ -357,30 +409,39 @@ a {
         width: 7rem;
     }
 
+    .menu-btn {
+        display: block;
+    }
+
     .main-nav {
         display: none;
     }
 
     .main-nav.open {
-        display: flex;
-        flex-direction: column;
         position: absolute;
         top: 100%;
         left: 0;
-        right: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
         padding: 1rem;
         background-color: var(--primary-color);
-        z-index: 10;
     }
 
-    .menu-btn {
-        display: block;
+    .main-nav button {
+        width: 100%;
+    }
+
+    .main-nav button.active::after {
+        display: none;
     }
 
     .gallery-filter {
         flex-direction: column;
         gap: 1rem;
-        padding: 1rem 5%;
+        padding: 1.25rem 4.16%;
     }
 
     .search-container {
@@ -391,44 +452,32 @@ a {
         gap: 0.5rem;
     }
 
+    .random-btn {
+        width: 100%;
+    }
+
     .gallery-container,
     .saved-memes-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.75rem;
-        padding-block: 1rem;
+        margin-block: 1rem;
     }
 
     .editor-page {
         grid-template-columns: 1fr;
         gap: 1rem;
-        padding-block: 1rem;
+        margin-block: 1rem;
     }
 
     .editor-controls {
         padding: 1rem;
     }
 
-    .action-controls {
-        gap: 0.5rem;
-    }
-
     .main-footer {
-        min-height: 15vh;
+        min-height: 10rem;
     }
 
-    .random-btn {
-        width: 100%;
+    .main-footer p {
+        font-size: 1rem;
     }
-}
-
-.random-btn {
-    padding: 0.8em 1.2em;
-    background-color: var(--primary-color);
-    color: var(--white);
-    border-radius: 0.5rem;
-    white-space: nowrap;
-}
-
-.random-btn:hover {
-    background-color: var(--primary-hover);
 }
